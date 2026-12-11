@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness excludes the graph on zero vertices. A graph with fewer than five vertices has a nonzero domination polynomial of degree less than five.",
+      "clause": "graph-witness",
+      "conclusion": "The existence assertion requires a connected graph that supplies the quintic realization. Every finite simple graph has a relabeling onto Fin n for its number of vertices.",
+      "definitions": "Fin n provides exactly n vertices. SimpleGraph provides symmetric, loopless adjacency. Connected requires a nonempty graph with a path between every pair of vertices.",
+      "dependencies": "Relabeling is a vertex bijection that preserves adjacency, paths, dominating subsets and their sizes. It therefore preserves the polynomial and its factors.",
+      "hypotheses": "Finiteness and simplicity are built into the graph type. Connectedness is an explicit conjunct on the same graph whose domination polynomial occurs in divisibility.",
+      "nonvacuity": "Nonempty connected graphs exist, for instance a graph with one vertex. The algebraic witness conditions still have to be met jointly with connectedness.",
+      "quantifiers": "One existential graph order and one graph and polynomial at that order witness the single proposition. The order ranges over all natural numbers.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno use connected graphs in the factor-realization comparison in Section 6, including the two quintic examples that frame this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set satisfies the membership disjunct everywhere. In any nonempty graph, the empty subset cannot supply a neighbor for any vertex.",
+      "clause": "dominating-subsets",
+      "conclusion": "The filter selects precisely the dominating subsets. A vertex already selected satisfies the first disjunct with its membership proof.",
+      "definitions": "The disjunction expresses exactly the paper’s condition on vertices outside a dominating subset. The adjacency relation is that of the chosen simple graph.",
+      "dependencies": "The finset filter uses classical decidability for the predicate. The existential neighbor relation and the graph adjacency still retain their ordinary meanings.",
+      "hypotheses": "The powerset limits the candidates to subsets of the vertex set. The neighbor must lie in the candidate subset and be adjacent to the vertex under consideration.",
+      "nonvacuity": "The whole vertex set always contributes a dominating subset. For example, a singleton is dominating in a complete graph with a positive number of vertices.",
+      "quantifiers": "For each candidate subset and for every graph vertex, membership suffices or there must exist a neighboring vertex in the subset. The neighbor can depend on the vertex.",
+      "scope_and_credit": "The criterion is the definition in the opening paragraph of Section 4 on page 9 of the paper by Cosme-Álvarez and Zenteno.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set supplies the unique term of highest degree. The empty subset contributes in the zero-vertex case, which connectedness subsequently excludes.",
+      "clause": "domination-polynomial",
+      "conclusion": "At each degree the coefficient equals the number of dominating subsets of that size, which agrees with the definition using cardinality counts in Section 4.",
+      "definitions": "Each summand is the polynomial indeterminate raised to the number of elements of the subset. Finset.card supplies this number and Finset.sum supplies the finite sum.",
+      "dependencies": "The definition uses the finite enumeration of vertex subsets, the monomials in the rational polynomial ring and the preceding adjacency filter.",
+      "hypotheses": "The finite powerset supplies all candidates and the domination predicate filters them. The result is a polynomial with the integer counts interpreted in the rationals.",
+      "nonvacuity": "The whole vertex set makes the polynomial monic and nonzero. Counting in characteristic zero retains every positive coefficient contributed by the dominating subsets.",
+      "quantifiers": "The sum ranges over every dominating subset of the chosen graph exactly once. Grouping its summands by cardinality yields the paper’s coefficient counts.",
+      "scope_and_credit": "Section 4 on page 9 credits Cosme-Álvarez and Zenteno’s presentation of the counting definition. The displayed sum groups the same terms by individual subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A quintic is nonconstant and nonzero. Multiplication by the reciprocal of a nonzero rational leading coefficient preserves degree, irreducibility, divisibility and roots.",
+      "clause": "monic-irreducible-quintic-factor",
+      "conclusion": "The factor divides the graph’s domination polynomial with the direction required by the manuscript. This same factor supplies the splitting field and its root set.",
+      "definitions": "The witness has type Polynomial over the rationals. Monic requires leading coefficient one, natural degree five fixes the quintic degree, and irreducibility is in that ring.",
+      "dependencies": "Units of the rational polynomial ring are the nonzero constants, which justify monic normalization. Omitting a power of the variable preserves any irreducible quintic factor.",
+      "hypotheses": "The polynomial must meet monicity, irreducibility, degree and divisibility simultaneously for the same graph. All coefficient calculations and factor conditions use the rationals.",
+      "nonvacuity": "The witness must have degree five and divide a monic polynomial of degree equal to the graph order, so small connected graphs with degree below five cannot witness it.",
+      "quantifiers": "The graph and the polynomial are jointly existential. Divisibility asserts that some quotient in the rational polynomial ring multiplies the chosen factor to the domination polynomial.",
+      "scope_and_credit": "The irreducible-factor viewpoint and the quintic degree come from Section 6 on pages 16 and 17. Monic normalization chooses a representative of the factor discussed there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Characteristic zero gives separability for irreducible polynomials. The splitting field contains all five roots, so repeated or missing roots cannot change the permutation domain.",
+      "clause": "splitting-field-alternating-action",
+      "conclusion": "Injectivity records faithfulness. Range equality yields every even permutation of the five roots and requires every induced permutation to be even.",
+      "definitions": "The root set is taken in the splitting field of the factor over the rationals. The action homomorphism sends an automorphism to its permutation of that set.",
+      "dependencies": "The splitting field is generated by the roots, so an automorphism fixing every root fixes the field. Renaming the roots preserves the parity of permutations.",
+      "hypotheses": "Irreducibility over the rationals and degree five give five distinct roots in the splitting field. The splitting and decidable-equality instances support the action construction.",
+      "nonvacuity": "On five distinct roots the alternating group has order sixty. The range equality asks for the entire group and therefore imposes a substantive requirement on the witness.",
+      "quantifiers": "The action is the natural action of every rational splitting-field automorphism on the roots of the one chosen factor. Range equality quantifies over all even permutations.",
+      "scope_and_credit": "Section 2 on page 3 gives the natural faithful action. The authors’ Section 6 paragraph at the top of page 17 separately lists the alternating quintic case as open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47730a8d205f162e9b791a5d857af47c3d5b7361eba305e8e738f3702d85d550",
+  "repository": "lean4human/L4H-20261211-024820-DDEF-AlternatingQuinticDominationFactor",
+  "reviewer_operation": "site-review-KjElKXxZ-OnnmXqdJ5KtXwd_pEcJe5p1AEQj3zPXGpg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6 develops connected realizations for irreducible factors on page 16. The first paragraph of page 17 singles out the alternating group on five letters as an unresolved quintic case after two examples with other root actions. This fixes the affirmative existential direction. Section 4 gives the domination criterion and counts by cardinality, and Section 2 specifies the splitting field over the rationals and the faithful action. The manuscript and Lean cover the unrestricted finite connected graph, each dominating subset and its monomial, irreducibility and degree, the factor relation in the rational polynomial ring, and equality of the action image with the full alternating group. Monic normalization multiplies by a rational unit. Characteristic zero ensures five distinct roots. These identifications preserve the quantifiers and the scope of the authors’ named open case.",
+  "source_digest": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "本题问连通图支配多项式的不可约因子能否在五个根上实现全部偶置换。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes a graph with zero vertices. The full vertex set gives a unique leading monomial and a graph of order less than five has insufficient degree. A rational irreducible quintic has five distinct roots in its splitting field.",
+        "correspondence": {
+          "conclusion": "The prescribed factor divides the domination polynomial. Its rational splitting-field automorphisms induce exactly the even permutations of its five roots, and the action is faithful.",
+          "correspondence": "Relabeling finite graphs by their order and grouping the subset sum by cardinality identify the manuscript’s graph polynomial with the Lean definition. Rational normalization and characteristic-zero separability identify the factor and action conditions.",
+          "definitions": "Section 4 defines domination by a neighbor for each vertex outside the set and counts dominating subsets by size. Section 2 describes the rational splitting field and the natural faithful action on roots.",
+          "hypotheses": "The graph is finite, connected and simple. The factor is monic, irreducible and of degree five over the rationals. Monicity can be obtained by scaling any such factor by a rational unit.",
+          "reviewer": "site-review-KjElKXxZ-OnnmXqdJ5KtXwd_pEcJe5p1AEQj3zPXGpg",
+          "scope": "The reviewed proposition is the affirmative existence question for the alternating quintic action. The cyclic and Frobenius quintic realizations are separately named cases. Question 5 concerns entire graph polynomials and asks about other groups.",
+          "source_statement": "The top paragraph of page 17 in Section 6 lists the alternating group on five letters among the remaining transitive quintic groups with no known domination realization. The connected factor-realization viewpoint is introduced on page 16 in Proposition 6.3 and continues into the quintic discussion."
+        },
+        "dependencies": "The frozen target imports Mathlib for simple graphs, finite subset sums, rational polynomials, splitting fields and the Galois action. The source correspondence uses Sections 2, 4 and 6 of the fixed first arXiv version.",
+        "domains": "The graph order ranges over the natural numbers and its vertices form a finite type of that order. Divisibility and irreducibility lie in the rational polynomial ring. The permutations act on the factor’s roots in its rational splitting field.",
+        "evidence": {
+          "audit_sha256": "9247bf5b9b58833a98b5ab01a51a1ce4a31e6983a7500bb3ab3e08cbe99ee65f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47730a8d205f162e9b791a5d857af47c3d5b7361eba305e8e738f3702d85d550"
+        },
+        "nonvacuity": "The domination polynomial is always nonzero because the full vertex set is dominating. The actual question requires realizing a particular group of order sixty as the full root action of a factor in a connected graph.",
+        "preparer": "site-publication-3dc325e15def8bb7b9df1730b0e09d448723e453",
+        "reviewer": "site-review-KjElKXxZ-OnnmXqdJ5KtXwd_pEcJe5p1AEQj3zPXGpg",
+        "source_sha256": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126",
+        "target_digest": "7d0837a76347c00e99ff4fb486d2b3ebf51ce695e57d01be08a93449049f2a61"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "3dc325e15def8bb7b9df1730b0e09d448723e453",
         "sha256": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d0837a76347c00e99ff4fb486d2b3ebf51ce695e57d01be08a93449049f2a61"
     }
   }
