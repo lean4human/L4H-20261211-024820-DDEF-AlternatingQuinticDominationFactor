@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024820-DDEF-AlternatingQuinticDominationFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G=(V,E)$, a subset $S\\subseteq V$ is dominating if every vertex outside $S$ has a neighbor in $S$. Define\n$$D(G,X)=\\sum_{S\\subseteq V\\,\\text{dominating}} X^{|S|}.$$\n\nDoes there exist a finite connected simple graph $G$ whose domination polynomial has a monic irreducible factor $p\\in\\mathbb{Q}[X]$ of degree $5$ such that the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ acts on the five roots of $p$ as the full alternating group $A_5$?",
+          "title": "An alternating quintic factor of a domination polynomial",
+          "value": "This asks whether the full even-permutation action on five roots can arise from an irreducible factor of a connected graph’s domination polynomial."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单图。若 $S\\subseteq V$ 之外的每个顶点都在 $S$ 中有邻点，则称 $S$ 为支配集。定义\n$$D(G,X)=\\sum_{S\\subseteq V\\,\\text{为支配集}} X^{|S|}.$$\n\n是否存在有限连通简单图 $G$，使其支配多项式有一个首一不可约的五次因子 $p\\in\\mathbb{Q}[X]$，且 $p$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群在 $p$ 的五个根上的置换作用恰为整个交错群 $A_5$？",
+          "title": "支配多项式的交错五次因子",
+          "value": "本题问连通图支配多项式的不可约因子能否在五个根上实现全部偶置换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, the discussion of quintic factors following Proposition 6.3, pages 16–17. The open cases are listed at the top of page 17.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno singled out the alternating group on five letters as an unresolved quintic factor case. Their paper gives connected domination examples for the symmetric and dihedral actions.",
+        "revision": "3dc325e15def8bb7b9df1730b0e09d448723e453",
+        "sha256": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126"
+      },
+      "state": "preparing",
+      "target_digest": "7d0837a76347c00e99ff4fb486d2b3ebf51ce695e57d01be08a93449049f2a61"
+    }
+  }
 }
