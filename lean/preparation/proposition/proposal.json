@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$",
+      "id": "graph-witness",
+      "lean_fragment": "  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),\n    let dominationPolynomial : Polynomial ℚ := by\n      classical\n      exact Finset.sum\n        ((Finset.univ : Finset (Fin n)).powerset.filter\n          (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a subset $S\\subseteq V$ is dominating if every vertex outside $S$ has a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "(fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D(G,X)=\\sum_{S\\subseteq V\\,\\text{dominating}} X^{|S|}.$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "let dominationPolynomial : Polynomial ℚ := by\n      classical\n      exact Finset.sum\n        ((Finset.univ : Finset (Fin n)).powerset.filter\n          (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose domination polynomial has a monic irreducible factor $p\\in\\mathbb{Q}[X]$ of degree $5$",
+      "id": "monic-irreducible-quintic-factor",
+      "lean_fragment": "G.Connected ∧ p.Monic ∧ p.natDegree = 5 ∧ Irreducible p ∧\n      p ∣ dominationPolynomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ acts on the five roots of $p$ as the full alternating group $A_5$?",
+      "id": "splitting-field-alternating-action",
+      "lean_fragment": "letI : Fact ((p.map (algebraMap ℚ p.SplittingField)).Splits) :=\n        ⟨Polynomial.SplittingField.splits p⟩\n      letI : DecidableEq (p.rootSet p.SplittingField) := Classical.decEq _\n      Function.Injective (Polynomial.Gal.galActionHom p p.SplittingField) ∧\n        (Polynomial.Gal.galActionHom p p.SplittingField).range =\n          alternatingGroup (p.rootSet p.SplittingField)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3dc325e15def8bb7b9df1730b0e09d448723e453",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of a finite connected simple graph with a monic irreducible rational quintic factor in its domination polynomial. The natural action of the factor’s splitting-field automorphisms on its five roots must realize every even permutation and consist entirely of even permutations.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno list this open case in Section 6 of the first arXiv version of On the inverse Galois problem for domination polynomials. Their nearby examples realize the symmetric and dihedral actions in degree five.",
+      "motivation": "Inverse Galois questions for graph polynomials ask which permutation groups can arise from combinatorially constrained polynomials. The alternating group on five letters is one of the quintic cases left open for domination polynomials.",
+      "statement": "For a finite simple graph $G=(V,E)$, a subset $S\\subseteq V$ is dominating if every vertex outside $S$ has a neighbor in $S$. Define\n$$D(G,X)=\\sum_{S\\subseteq V\\,\\text{dominating}} X^{|S|}.$$\n\nDoes there exist a finite connected simple graph $G$ whose domination polynomial has a monic irreducible factor $p\\in\\mathbb{Q}[X]$ of degree $5$ such that the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ acts on the five roots of $p$ as the full alternating group $A_5$?",
+      "title": "An alternating quintic factor of a domination polynomial"
+    },
+    "zh": {
+      "contribution": "目标形式化了一个存在命题。某个有限连通简单图的支配多项式有一个有理系数的首一不可约五次因子，其分裂域中固定有理数的自同构在五个根上恰好诱导全部偶置换。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在论文首版第六节列出这一开放情形。他们在同一段讨论的图分别实现了五次对称群和五次二面体群。",
+      "motivation": "图多项式的逆伽罗瓦问题研究受组合构造限制的多项式能实现哪些置换群。五个字母上的交错群是支配多项式的五次因子尚待解决的情形之一。",
+      "statement": "设 $G=(V,E)$ 是有限简单图。若 $S\\subseteq V$ 之外的每个顶点都在 $S$ 中有邻点，则称 $S$ 为支配集。定义\n$$D(G,X)=\\sum_{S\\subseteq V\\,\\text{为支配集}} X^{|S|}.$$\n\n是否存在有限连通简单图 $G$，使其支配多项式有一个首一不可约的五次因子 $p\\in\\mathbb{Q}[X]$，且 $p$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群在 $p$ 的五个根上的置换作用恰为整个交错群 $A_5$？",
+      "title": "支配多项式的交错五次因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024820-DDEF-AlternatingQuinticDominationFactor",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes a graph with zero vertices. The full vertex set gives a unique leading monomial and a graph of order less than five has insufficient degree. A rational irreducible quintic has five distinct roots in its splitting field.",
+    "correspondence": {
+      "conclusion": "The prescribed factor divides the domination polynomial. Its rational splitting-field automorphisms induce exactly the even permutations of its five roots, and the action is faithful.",
+      "correspondence": "Relabeling finite graphs by their order and grouping the subset sum by cardinality identify the manuscript’s graph polynomial with the Lean definition. Rational normalization and characteristic-zero separability identify the factor and action conditions.",
+      "definitions": "Section 4 defines domination by a neighbor for each vertex outside the set and counts dominating subsets by size. Section 2 describes the rational splitting field and the natural faithful action on roots.",
+      "hypotheses": "The graph is finite, connected and simple. The factor is monic, irreducible and of degree five over the rationals. Monicity can be obtained by scaling any such factor by a rational unit.",
+      "reviewer": "site-review-KjElKXxZ-OnnmXqdJ5KtXwd_pEcJe5p1AEQj3zPXGpg",
+      "scope": "The reviewed proposition is the affirmative existence question for the alternating quintic action. The cyclic and Frobenius quintic realizations are separately named cases. Question 5 concerns entire graph polynomials and asks about other groups.",
+      "source_statement": "The top paragraph of page 17 in Section 6 lists the alternating group on five letters among the remaining transitive quintic groups with no known domination realization. The connected factor-realization viewpoint is introduced on page 16 in Proposition 6.3 and continues into the quintic discussion."
+    },
+    "dependencies": "The frozen target imports Mathlib for simple graphs, finite subset sums, rational polynomials, splitting fields and the Galois action. The source correspondence uses Sections 2, 4 and 6 of the fixed first arXiv version.",
+    "domains": "The graph order ranges over the natural numbers and its vertices form a finite type of that order. Divisibility and irreducibility lie in the rational polynomial ring. The permutations act on the factor’s roots in its rational splitting field.",
+    "nonvacuity": "The domination polynomial is always nonzero because the full vertex set is dominating. The actual question requires realizing a particular group of order sixty as the full root action of a factor in a connected graph.",
+    "preparer": "site-publication-3dc325e15def8bb7b9df1730b0e09d448723e453",
+    "reviewer": "site-review-KjElKXxZ-OnnmXqdJ5KtXwd_pEcJe5p1AEQj3zPXGpg",
+    "source_sha256": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126",
+    "target_digest": "7d0837a76347c00e99ff4fb486d2b3ebf51ce695e57d01be08a93449049f2a61"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, the discussion of quintic factors following Proposition 6.3, pages 16–17. The open cases are listed at the top of page 17.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno singled out the alternating group on five letters as an unresolved quintic factor case. Their paper gives connected domination examples for the symmetric and dihedral actions.",
+    "revision": "3dc325e15def8bb7b9df1730b0e09d448723e453",
+    "sha256": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126"
+  },
+  "source_digest": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126",
+  "sources": {
+    "README.md": {
+      "sha256": "ab6378352b2288a900d8f3801b508b57fd96bc91fd42f5914fa45c19f1242126"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),\n    let dominationPolynomial : Polynomial ℚ := by\n      classical\n      exact Finset.sum\n        ((Finset.univ : Finset (Fin n)).powerset.filter\n          (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n    G.Connected ∧ p.Monic ∧ p.natDegree = 5 ∧ Irreducible p ∧\n      p ∣ dominationPolynomial ∧\n      letI : Fact ((p.map (algebraMap ℚ p.SplittingField)).Splits) :=\n        ⟨Polynomial.SplittingField.splits p⟩\n      letI : DecidableEq (p.rootSet p.SplittingField) := Classical.decEq _\n      Function.Injective (Polynomial.Gal.galActionHom p p.SplittingField) ∧\n        (Polynomial.Gal.galActionHom p p.SplittingField).range =\n          alternatingGroup (p.rootSet p.SplittingField)\n",
+    "state": "preparing",
+    "target_digest": "7d0837a76347c00e99ff4fb486d2b3ebf51ce695e57d01be08a93449049f2a61"
+  },
+  "target_id": "proposition"
+}
